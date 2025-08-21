@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
-class ModeSelectorScreen extends StatelessWidget {
-  const ModeSelectorScreen({Key? key}) : super(key: key);
+class ModeSelectorScreen extends StatefulWidget {
+  const ModeSelectorScreen({super.key});
 
+  @override
+  State<ModeSelectorScreen> createState() => _ModeSelectorScreenState();
+}
+
+class _ModeSelectorScreenState extends State<ModeSelectorScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

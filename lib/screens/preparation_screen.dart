@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import '../services/headphone_checker.dart';
 
-class PreparationScreen extends StatelessWidget {
-  const PreparationScreen({Key? key}) : super(key: key);
+class PreparationScreen extends StatefulWidget {
+  const PreparationScreen({super.key});
 
+  @override
+  State<PreparationScreen> createState() => _PreparationScreenState();
+}
+
+class _PreparationScreenState extends State<PreparationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -18,7 +24,13 @@ class PreparationScreen extends StatelessWidget {
             const Text('Ensure the environment is quieter than 40 dB (simulated).', style: TextStyle(fontSize: 18)),
             const SizedBox(height: 32),
             ElevatedButton(
-              onPressed: () => Navigator.pushReplacementNamed(context, '/quiz'),
+              onPressed: () async {
+                final allowed = await HeadphoneChecker.ensureHeadphonesConnected(context);
+                if (allowed) {
+                  // ignore: use_build_context_synchronously
+                  Navigator.pushReplacementNamed(context, '/quiz');
+                }
+              },
               child: const Text('I am ready'),
             ),
           ],

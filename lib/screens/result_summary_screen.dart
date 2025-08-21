@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'test_history_screen.dart';
 
-class ResultSummaryScreen extends StatelessWidget {
-  const ResultSummaryScreen({Key? key}) : super(key: key);
+class ResultSummaryScreen extends StatefulWidget {
+  const ResultSummaryScreen({super.key});
 
+  @override
+  State<ResultSummaryScreen> createState() => _ResultSummaryScreenState();
+}
+
+class _ResultSummaryScreenState extends State<ResultSummaryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

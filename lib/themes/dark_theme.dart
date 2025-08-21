@@ -44,7 +44,7 @@ class AppDarkTheme {
       filled: true,
       fillColor: card,
       labelStyle: TextStyle(color: bodyText),
-      hintStyle: TextStyle(color: bodyText.withOpacity(0.7)),
+      hintStyle: TextStyle(color: bodyText.withValues(alpha: 0.7)),
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(

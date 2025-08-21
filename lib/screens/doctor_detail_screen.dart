@@ -3,9 +3,14 @@ import 'package:google_fonts/google_fonts.dart';
 import '../themes/dark_theme.dart';
 import '../widgets/glass_card.dart';
 
-class DoctorDetailScreen extends StatelessWidget {
-  const DoctorDetailScreen({Key? key}) : super(key: key);
+class DoctorDetailScreen extends StatefulWidget {
+  const DoctorDetailScreen({super.key});
 
+  @override
+  State<DoctorDetailScreen> createState() => _DoctorDetailScreenState();
+}
+
+class _DoctorDetailScreenState extends State<DoctorDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,7 +30,7 @@ class DoctorDetailScreen extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: AppDarkTheme.primary.withOpacity(0.25),
+                    color: AppDarkTheme.primary.withValues(alpha: 0.1),
                     blurRadius: 16,
                     offset: const Offset(0, 6),
                   ),

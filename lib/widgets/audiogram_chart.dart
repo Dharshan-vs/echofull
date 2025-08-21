@@ -4,12 +4,13 @@ import '../models/hearing_test_model.dart';
 
 class AudiogramChart extends StatelessWidget {
   final HearingTestModel test;
-  const AudiogramChart({Key? key, required this.test}) : super(key: key);
+  const AudiogramChart({super.key, required this.test});
 
   static const List<int> frequencies = [250, 500, 1000, 2000, 4000, 8000];
 
   @override
   Widget build(BuildContext context) {
+    final semanticsLabel = 'Audiogram chart showing hearing thresholds for left and right ears across frequencies';
     // Prepare data, handle missing/null thresholds
     List<FlSpot> leftSpots = [];
     List<FlSpot> rightSpots = [];
@@ -25,10 +26,12 @@ class AudiogramChart extends StatelessWidget {
       }
     }
 
-    return SizedBox(
-      height: 220,
-      child: LineChart(
-        LineChartData(
+    return Semantics(
+      label: semanticsLabel,
+      child: SizedBox(
+        height: 220,
+        child: LineChart(
+          LineChartData(
           minX: 0,
           maxX: (frequencies.length - 1).toDouble(),
           minY: 0,
@@ -83,7 +86,8 @@ class AudiogramChart extends StatelessWidget {
           gridData: FlGridData(show: true, horizontalInterval: 20),
           borderData: FlBorderData(show: true),
           // Reverse Y-axis: lower dB at top, higher at bottom
-          lineTouchData: LineTouchData(enabled: true),
+            lineTouchData: LineTouchData(enabled: true),
+          ),
         ),
       ),
     );

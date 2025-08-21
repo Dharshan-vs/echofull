@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'result_summary_screen.dart';
 
-class TestGameScreen extends StatelessWidget {
-  const TestGameScreen({Key? key}) : super(key: key);
+class TestGameScreen extends StatefulWidget {
+  const TestGameScreen({super.key});
 
+  @override
+  State<TestGameScreen> createState() => _TestGameScreenState();
+}
+
+class _TestGameScreenState extends State<TestGameScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'quiz_screen.dart';
+import '../services/headphone_checker.dart';
 
 class InstructionScreen extends StatelessWidget {
   const InstructionScreen({super.key});
@@ -27,10 +28,14 @@ class InstructionScreen extends StatelessWidget {
             const Text('• Follow on-screen instructions carefully.', style: TextStyle(fontSize: 18)),
             const SizedBox(height: 32),
             ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).pushReplacement(
-                  MaterialPageRoute(builder: (_) => QuizScreen(mode: 'clinic')),
-                );
+              onPressed: () async {
+                final allowed = await HeadphoneChecker.ensureHeadphonesConnected(context);
+                if (allowed) {
+                  // ignore: use_build_context_synchronously
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(builder: (_) => const QuizScreen(mode: 'clinic')),
+                  );
+                }
               },
               child: const Text('Continue'),
             ),

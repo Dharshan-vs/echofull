@@ -12,7 +12,7 @@ import 'package:open_file/open_file.dart';
 import 'dart:io';
 
 class TestHistoryScreen extends StatefulWidget {
-  const TestHistoryScreen({Key? key}) : super(key: key);
+  const TestHistoryScreen({super.key});
 
   @override
   State<TestHistoryScreen> createState() => _TestHistoryScreenState();

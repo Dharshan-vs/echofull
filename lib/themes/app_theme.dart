@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'tokens.dart';
 
 class AppTheme {
   // Color palette
@@ -25,6 +26,7 @@ class AppTheme {
     scaffoldBackgroundColor: backgroundLight,
     cardColor: cardLight,
     textTheme: textTheme,
+    extensions: const [AppTokens()],
     appBarTheme: const AppBarTheme(
       backgroundColor: backgroundLight,
       foregroundColor: Colors.black87,
@@ -68,6 +70,7 @@ class AppTheme {
     scaffoldBackgroundColor: backgroundDark,
     cardColor: cardDark,
     textTheme: textTheme.apply(bodyColor: Colors.white, displayColor: Colors.white),
+    extensions: const [AppTokens()],
     appBarTheme: const AppBarTheme(
       backgroundColor: backgroundDark,
       foregroundColor: Colors.white,

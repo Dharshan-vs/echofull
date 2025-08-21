@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../themes/app_theme.dart';
 import 'glass_card.dart';
 
 class AppTextField extends StatelessWidget {
@@ -10,7 +9,16 @@ class AppTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final String? Function(String?)? validator;
   final bool glass;
-  const AppTextField({Key? key, this.controller, required this.label, required this.icon, this.obscureText = false, this.keyboardType, this.validator, this.glass = false}) : super(key: key);
+  const AppTextField({
+    super.key,
+    this.controller,
+    required this.label,
+    required this.icon,
+    this.obscureText = false,
+    this.keyboardType,
+    this.validator,
+    this.glass = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +34,9 @@ class AppTextField extends StatelessWidget {
         floatingLabelBehavior: FloatingLabelBehavior.auto,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
         filled: glass,
-        fillColor: glass ? Colors.white.withOpacity(0.18) : null,
+        fillColor: glass ? Colors.white.withValues(alpha: 0.18) : null,
       ),
     );
-    return glass ? GlassCard(child: field, padding: EdgeInsets.zero) : field;
+    return glass ? GlassCard(padding: EdgeInsets.zero, child: field) : field;
   }
 } 

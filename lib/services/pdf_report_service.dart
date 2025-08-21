@@ -65,9 +65,9 @@ class PdfReportService {
         ),
         ...freqs.map((f) => pw.TableRow(
           children: [
-            pw.Padding(padding: pw.EdgeInsets.all(4), child: pw.Text('$f')),
-            pw.Padding(padding: pw.EdgeInsets.all(4), child: pw.Text('${test.leftEarThresholds['$f']?.toStringAsFixed(1) ?? '-'}')),
-            pw.Padding(padding: pw.EdgeInsets.all(4), child: pw.Text('${test.rightEarThresholds['$f']?.toStringAsFixed(1) ?? '-'}')),
+            pw.Padding(padding: pw.EdgeInsets.all(4), child: pw.Text(f.toString())),
+            pw.Padding(padding: pw.EdgeInsets.all(4), child: pw.Text(test.leftEarThresholds[f.toString()]?.toStringAsFixed(1) ?? '-')),
+            pw.Padding(padding: pw.EdgeInsets.all(4), child: pw.Text(test.rightEarThresholds[f.toString()]?.toStringAsFixed(1) ?? '-')),
           ],
         )),
       ],

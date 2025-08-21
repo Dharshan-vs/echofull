@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 
-class SubscriptionPromptScreen extends StatelessWidget {
-  const SubscriptionPromptScreen({Key? key}) : super(key: key);
+class SubscriptionPromptScreen extends StatefulWidget {
+  const SubscriptionPromptScreen({super.key});
 
+  @override
+  State<SubscriptionPromptScreen> createState() => _SubscriptionPromptScreenState();
+}
+
+class _SubscriptionPromptScreenState extends State<SubscriptionPromptScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

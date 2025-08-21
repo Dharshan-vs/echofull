@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ThresholdSliderScreen extends StatefulWidget {
-  const ThresholdSliderScreen({Key? key}) : super(key: key);
+  const ThresholdSliderScreen({super.key});
 
   @override
   State<ThresholdSliderScreen> createState() => _ThresholdSliderScreenState();

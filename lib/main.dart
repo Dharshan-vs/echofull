@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:provider/provider.dart';
 import 'firebase_options.dart';
+import 'navigation/main_navigator.dart';
+import 'providers/theme_provider.dart';
+import 'providers/auth_provider.dart';
+import 'widgets/auth_wrapper.dart';
+import 'widgets/animated_page_route.dart';
+import 'widgets/premium_animations.dart';
 // Navigation & Auth Flow
 import 'screens/onboarding_screen.dart';
 import 'screens/login_screen.dart';
@@ -8,14 +15,15 @@ import 'screens/signup_screen.dart';
 import 'screens/forgot_password_screen.dart';
 import 'screens/splash_screen.dart';
 // Main App UI
-import 'screens/home_screen.dart';
-import 'screens/reports_screen.dart';
-import 'screens/notifications_screen.dart';
-import 'screens/profile_screen.dart';
 import 'screens/home_onboard_screen.dart';
 import 'screens/mode_select_screen.dart';
 import 'screens/lisa_chat_screen.dart';
-import 'themes/dark_theme.dart';
+import 'screens/quiz_screen.dart';
+import 'screens/echo_guide_screen.dart';
+import 'screens/doctors_screen.dart';
+import 'themes/tesla_theme.dart';
+import 'themes/light_theme.dart';
+// import 'screens/calibration_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,70 +33,110 @@ void main() async {
   runApp(const EchoApp());
 }
 
-class EchoApp extends StatelessWidget {
+class EchoApp extends StatefulWidget {
   const EchoApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'ECHO Hearing Health',
-      theme: AppDarkTheme.dark,
-      darkTheme: AppDarkTheme.dark,
-      themeMode: ThemeMode.dark,
-      initialRoute: '/splash',
-      routes: {
-        '/splash': (_) => const SplashScreen(),
-        // Navigation & Auth Flow
-        '/onboarding': (_) => const OnboardingScreen(),
-        '/home_onboard': (_) => const HomeOnboardScreen(),
-        '/login': (_) => const LoginScreen(),
-        '/signup': (_) => const SignupScreen(),
-        '/forgot-password': (_) => const ForgotPasswordScreen(),
-        // Main App UI (protected)
-        '/main': (_) => const MainAppNavigator(),
-        '/lisa': (_) => const LisaChatScreen(),
-        '/mode_select': (_) => const ModeSelectScreen(),
-      },
-      debugShowCheckedModeBanner: false,
-    );
-  }
+  State<EchoApp> createState() => _EchoAppState();
 }
 
-// MainAppNavigator: Bottom navigation for Home, Reports, Notifications, Profile
-class MainAppNavigator extends StatefulWidget {
-  const MainAppNavigator({Key? key}) : super(key: key);
-  @override
-  State<MainAppNavigator> createState() => _MainAppNavigatorState();
-}
-
-class _MainAppNavigatorState extends State<MainAppNavigator> {
-  int _currentIndex = 0;
-  final List<Widget> _pages = const [
-    HomeScreen(),
-    ReportsScreen(),
-    NotificationsScreen(),
-    ProfileScreen(),
-  ];
+class _EchoAppState extends State<EchoApp> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: _pages[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (i) => setState(() => _currentIndex = i),
-        backgroundColor: AppDarkTheme.base,
-        selectedItemColor: AppDarkTheme.primary,
-        unselectedItemColor: AppDarkTheme.bodyText.withOpacity(0.7),
-        type: BottomNavigationBarType.fixed,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.bar_chart), label: 'Reports'),
-          BottomNavigationBarItem(icon: Icon(Icons.notifications), label: 'Notification'),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+      ],
+      child: Consumer<ThemeProvider>(
+        builder: (context, themeProvider, child) {
+          return MaterialApp(
+            title: 'ECHO Hearing Health',
+            theme: LightTheme.light,
+            darkTheme: TeslaTheme.dark,
+            themeMode: themeProvider.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+            initialRoute: '/splash',
+            onGenerateRoute: (settings) {
+              // Premium page transitions based on route
+              switch (settings.name) {
+                case '/splash':
+                  return AnimatedPageRoute(
+                    child: const SplashScreen(),
+                    type: PageTransitionType.premiumFade,
+                    customDuration: const Duration(milliseconds: 600),
+                  );
+                case '/auth':
+                  return AnimatedPageRoute(
+                    child: const AuthWrapper(),
+                    type: PageTransitionType.premiumSlide,
+                  );
+                case '/onboarding':
+                  return AnimatedPageRoute(
+                    child: const OnboardingScreen(),
+                    type: PageTransitionType.premiumSlide,
+                  );
+                case '/home_onboard':
+                  return AnimatedPageRoute(
+                    child: const HomeOnboardScreen(),
+                    type: PageTransitionType.premiumFade,
+                  );
+                case '/login':
+                  return AnimatedPageRoute(
+                    child: const LoginScreen(),
+                    type: PageTransitionType.slideUp,
+                  );
+                case '/signup':
+                  return AnimatedPageRoute(
+                    child: const SignupScreen(),
+                    type: PageTransitionType.slideUp,
+                  );
+                case '/forgot-password':
+                  return AnimatedPageRoute(
+                    child: const ForgotPasswordScreen(),
+                    type: PageTransitionType.slideUp,
+                  );
+                case '/main':
+                  return AnimatedPageRoute(
+                    child: const MainNavigator(),
+                    type: PageTransitionType.premiumScale,
+                  );
+                case '/lisa':
+                  return AnimatedPageRoute(
+                    child: const LisaChatScreen(),
+                    type: PageTransitionType.slideRight,
+                  );
+                case '/mode_select':
+                  return AnimatedPageRoute(
+                    child: const ModeSelectScreen(),
+                    type: PageTransitionType.premiumSlide,
+                  );
+                case '/quiz':
+                  return AnimatedPageRoute(
+                    child: QuizScreen(mode: settings.arguments as String? ?? 'clinic'),
+                    type: PageTransitionType.slideUp,
+                  );
+                case '/echo_guide':
+                  return AnimatedPageRoute(
+                    child: const EchoGuideScreen(),
+                    type: PageTransitionType.slideRight,
+                  );
+                case '/doctors':
+                  return AnimatedPageRoute(
+                    child: const DoctorsScreen(),
+                    type: PageTransitionType.slideRight,
+                  );
+                default:
+                  return AnimatedPageRoute(
+                    child: const SplashScreen(),
+                    type: PageTransitionType.premiumFade,
+                  );
+              }
+            },
+            debugShowCheckedModeBanner: false,
+          );
+        },
       ),
     );
   }
 }
-// TODO: Add route guards for /main (require authentication)
 

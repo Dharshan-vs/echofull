@@ -41,48 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBndpsQCfln9ln85ffh9LZf1Y8TnpKExJk',
-    appId: '1:948660682878:web:f635a28baef63aa13b582f',
-    messagingSenderId: '948660682878',
-    projectId: 'echo-test-type',
-    authDomain: 'echo-test-type.firebaseapp.com',
-    storageBucket: 'echo-test-type.firebasestorage.app',
-    measurementId: 'G-4BJRC2KXVQ',
+    apiKey: 'AIzaSyB7v0nWJseCkCfJZmEoA5JMu6-J7NA_ijM',
+    appId: '1:977163982312:web:848fc792bff54246a1005d',
+    messagingSenderId: '977163982312',
+    projectId: 'echo-firebase-setup',
+    authDomain: 'echo-firebase-setup.firebaseapp.com',
+    storageBucket: 'echo-firebase-setup.firebasestorage.app',
+    measurementId: 'G-EMP91EM9VB',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCmWs2Yqld_nWL1_55QTq9SZaqYg_89IMQ',
-    appId: '1:948660682878:android:dcd256bcbd601f273b582f',
-    messagingSenderId: '948660682878',
-    projectId: 'echo-test-type',
-    storageBucket: 'echo-test-type.firebasestorage.app',
+    apiKey: 'AIzaSyCHpCJorkkdKauZp0qJW1MeIQpt0Wx5aP0',
+    appId: '1:977163982312:android:9408e8a4fa417f31a1005d',
+    messagingSenderId: '977163982312',
+    projectId: 'echo-firebase-setup',
+    storageBucket: 'echo-firebase-setup.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCZTqr0TK61OYgmOwwD7dAcIVIjJFH359A',
-    appId: '1:948660682878:ios:644bb2037c8243023b582f',
-    messagingSenderId: '948660682878',
-    projectId: 'echo-test-type',
-    storageBucket: 'echo-test-type.firebasestorage.app',
+    apiKey: 'AIzaSyBiv0RfrHP7ljYJ5NOuLU3WHsVp1L9fR08',
+    appId: '1:977163982312:ios:81141f3f928b1865a1005d',
+    messagingSenderId: '977163982312',
+    projectId: 'echo-firebase-setup',
+    storageBucket: 'echo-firebase-setup.firebasestorage.app',
     iosBundleId: 'com.example.echoApp',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyCZTqr0TK61OYgmOwwD7dAcIVIjJFH359A',
-    appId: '1:948660682878:ios:644bb2037c8243023b582f',
-    messagingSenderId: '948660682878',
-    projectId: 'echo-test-type',
-    storageBucket: 'echo-test-type.firebasestorage.app',
+    apiKey: 'AIzaSyBiv0RfrHP7ljYJ5NOuLU3WHsVp1L9fR08',
+    appId: '1:977163982312:ios:81141f3f928b1865a1005d',
+    messagingSenderId: '977163982312',
+    projectId: 'echo-firebase-setup',
+    storageBucket: 'echo-firebase-setup.firebasestorage.app',
     iosBundleId: 'com.example.echoApp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBndpsQCfln9ln85ffh9LZf1Y8TnpKExJk',
-    appId: '1:948660682878:web:4b74969dfd4abe153b582f',
-    messagingSenderId: '948660682878',
-    projectId: 'echo-test-type',
-    authDomain: 'echo-test-type.firebaseapp.com',
-    storageBucket: 'echo-test-type.firebasestorage.app',
-    measurementId: 'G-DTK14F3RKK',
+    apiKey: 'AIzaSyB7v0nWJseCkCfJZmEoA5JMu6-J7NA_ijM',
+    appId: '1:977163982312:web:aba86bf7a83fa971a1005d',
+    messagingSenderId: '977163982312',
+    projectId: 'echo-firebase-setup',
+    authDomain: 'echo-firebase-setup.firebaseapp.com',
+    storageBucket: 'echo-firebase-setup.firebasestorage.app',
+    measurementId: 'G-NXGJQTBS3T',
   );
+
 }
